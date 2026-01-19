@@ -1,0 +1,129 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Duolingo-inspired softer palette */
+    --background: 248 249 250;          /* #F8F9FA warmer gray */
+    --foreground: 28 28 28;             /* #1C1C1C softer black */
+    --card: 255 255 255;
+    --card-foreground: 28 28 28;
+
+    --popover: 255 255 255;
+    --popover-foreground: 28 28 28;
+
+    /* Brand colors */
+    --primary: 256 70% 24%;             /* #281266 your purple */
+    --primary-foreground: 255 255 255;
+
+    --accent: 330 100% 50%;             /* #FF007A pink accent */
+    --accent-foreground: 255 255 255;
+
+    /* Subtle surface tints */
+    --surface-blue: 229 243 255;        /* #E5F3FF Duolingo blue tint */
+    --surface-gray: 247 247 247;        /* #F7F7F7 Duolingo gray */
+    --surface-inset: 243 245 255;       /* #F3F5FF light purple tint */
+
+    --secondary: 243 245 255;
+    --secondary-foreground: 28 28 28;
+
+    /* Text hierarchy - softer */
+    --text-main: 28 28 28;
+    --text-secondary: 107 114 128;      /* gray-500 */
+    --text-tertiary: 156 163 175;       /* gray-400 */
+
+    --muted: 247 247 247;
+    --muted-foreground: 107 114 128;
+
+    /* Status */
+    --success: 88 204 2;                /* green-600 */
+    --warning: 245 158 11;
+    --destructive: 239 68 68;
+    --destructive-foreground: 255 255 255;
+
+    /* Borders - very subtle */
+    --border: 229 231 235;              /* gray-200 */
+    --input: 229 231 235;
+    --ring: 256 70% 24%;
+
+    --radius: 1rem;                     /* 16px like Duolingo */
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  /* Remove default focus rings */
+  *:focus {
+    outline: none;
+  }
+  
+  *:focus-visible {
+    outline: 2px solid hsl(var(--primary) / 0.2);
+    outline-offset: 2px;
+  }
+
+  body {
+    @apply bg-[#F8F9FA] text-foreground;
+    font-feature-settings: "kern" 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    letter-spacing: -0.01em;
+    line-height: 1.5;
+  }
+
+  /* Duolingo-style headers: bold and tight */
+  h1, h2, h3, h4, h5, h6 {
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+    font-weight: 700;
+  }
+
+  p {
+    line-height: 1.6;
+    letter-spacing: 0;
+  }
+}
+
+/* Duolingo-grade soft shadows and utilities */
+@layer utilities {
+  /* Elevation system */
+  .shadow-soft {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  }
+  
+  .shadow-soft-md {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  }
+  
+  .shadow-soft-lg {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  }
+
+  /* Duolingo button style */
+  .btn-duo {
+    @apply rounded-2xl font-bold transition-all duration-150;
+    border-bottom-width: 4px;
+  }
+  
+  .btn-duo:active {
+    border-bottom-width: 2px;
+    transform: translateY(2px);
+  }
+
+  /* Surface tints */
+  .surface-blue {
+    background-color: rgb(229, 243, 255);
+  }
+  
+  .surface-gray {
+    background-color: rgb(247, 247, 247);
+  }
+  
+  .surface-inset {
+    background-color: rgb(243, 245, 255);
+  }
+}
