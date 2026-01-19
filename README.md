@@ -4,11 +4,11 @@ A beautiful, modern learning dashboard built with Next.js, TypeScript, Tailwind 
 
 ## Features
 
-- 🎨 Modern, clean design
-- 📱 Responsive layout
-- ⚡ Fast and performant
-- 🎯 Built with shadcn/ui components
-- 🌈 Beautiful gradients and animations
+-  Modern, clean design
+-  Responsive layout
+-  Fast and performant
+-  Built with shadcn/ui components
+
 
 ## Getting Started
 
