@@ -5,14 +5,16 @@ import { cn } from "@/lib/utils"
 
 export function WeeklyActivityCard() {
   const data = [
-    { day: "M", value: 32, tone: "info" as const },
-    { day: "T", value: 62, tone: "info" as const },
-    { day: "W", value: 22, tone: "info" as const },
-    { day: "T", value: 100, tone: "highlight" as const }, // highlighted day - fully filled
-    { day: "F", value: 52, tone: "info" as const },
-    { day: "S", value: 0, tone: "muted" as const }, // empty - no activity
-    { day: "S", value: 42, tone: "info" as const },
+    { day: "Mon", value: 32 },
+    { day: "Tue", value: 62 },
+    { day: "Wed", value: 22 },
+    { day: "Thu", value: 100 },
+    { day: "Fri", value: 52 },
+    { day: "Sat", value: 0 },
+    { day: "Sun", value: 42 },
   ]
+
+  const maxValue = Math.max(...data.map(d => d.value))
 
   return (
     <SectionContainer 
@@ -24,27 +26,28 @@ export function WeeklyActivityCard() {
         </button>
       }
     >
-      <div className="flex items-end justify-between gap-4">
-        {data.map((d, idx) => (
-          <div key={`${d.day}-${idx}`} className="flex flex-col items-center gap-3">
-            {/* Track */}
-            <div className="h-24 w-10 rounded-full bg-gray-100 flex items-end overflow-hidden">
-              {/* Fill */}
-              <div
-                className={cn(
-                  "w-full rounded-full transition-all",
-                  d.tone === "highlight"
-                    ? "bg-[#F5C400]"
-                    : d.tone === "muted"
-                      ? "bg-gray-200"
-                      : "bg-gradient-to-t from-primary to-accent"
-                )}
-                style={{ height: `${Math.max(10, Math.min(100, d.value))}%` }}
-              />
+      <div className="space-y-3">
+        {data.map((d, idx) => {
+          const percentage = maxValue > 0 ? (d.value / maxValue) * 100 : 0
+          return (
+            <div key={`${d.day}-${idx}`} className="space-y-1.5">
+              <div className="flex items-center justify-between text-xs">
+                <span className="font-semibold text-gray-700 w-10">{d.day}</span>
+                <span className="font-bold text-gray-900">{d.value}%</span>
+              </div>
+              <div className="relative h-2.5 bg-gray-100 rounded-full overflow-hidden">
+                <div
+                  className={cn(
+                    "h-full rounded-full transition-all duration-500 ease-out",
+                    "bg-blue-500",
+                    d.value === 0 && "bg-gray-200"
+                  )}
+                  style={{ width: `${percentage}%` }}
+                />
+              </div>
             </div>
-            <div className="text-xs font-medium text-gray-500">{d.day}</div>
-          </div>
-        ))}
+          )
+        })}
       </div>
     </SectionContainer>
   )
